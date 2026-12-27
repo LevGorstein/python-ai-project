@@ -34,3 +34,13 @@ The project idea is to get the averige salary data from Swedish Statistics buro 
 
 
 
+## The comparison
+
+| Model | Mean <metric and unit, if any> in cross-validation |
+|---|---|
+| Baseline: <the simplest guess> | <number> |
+| <model 1> | <number> |
+| <model 2> | <number> |
+
+The best model is <name>, with <the settings you chose, or the defaults>.
+On the test data I measured <metrics and results from the same predictions>.
