@@ -1,46 +1,29 @@
-The project idea is to get the averige salary data from Swedish Statistics buro for all the commune in Sweden together with the tax rate in the commune and then find the "best" commune  - highest medium salary + lowers commune taxes
+# Best Swedish Municipality to Live In (2026): Salary vs. Tax Rate
 
+## 1. Problem Statement
+This project evaluates all **290 Swedish municipalities (*kommuner*)** to identify the strongest overall balance between two key financial factors:
+1. **High Median Monthly Salary** (`Median Salary / Mo (SEK)`)
+2. **Low Municipal Total Tax Rate** (`2026 Total Tax Rate`)
 
+In addition to building a normalized **composite ranking**, the project frames a **regression problem** to predict `Annual Median Net Income (SEK)` from median salary and tax rate, comparing two machine learning models against a simple baseline.
 
-\## The model
+---
 
-
-
-\* \*\*Kind of problem:\*\* Regression, because the target is a continuous numerical value (each municipality's `Annual Median Net Income (SEK)` or a combined financial score) rather than a discrete category.
-
-\* \*\*Metric:\*\* MAE (Mean Absolute Error), because it measures the average prediction error in the exact same unit as the target (SEK/year), making it easy to interpret how far off the model's estimates are.
-
-\* \*\*Baseline:\*\* Always predicting the median `Annual Median Net Income (SEK)` across all municipalities 
-
-
-
-
-
-\* \*\*Kind of problem:\*\* Classification, because the target is a binary category (`Recommended`: 1 for top-performing municipalities above the median net income, 0 otherwise) rather than a continuous number.
-
-\* \*\*Metric:\*\* F1-score, because it balances precision and recall so the model neither misses genuinely good municipalities nor falsely recommends weaker ones.
-
-\* \*\*Baseline:\*\* A majority-class dummy classifier that always predicts the most common label in the dataset.
-
-
-
-
-
-\* \*\*Kind of problem:\*\* Regression, because the target is a continuous normalized score (`Total Score` from 0 to 1) combining municipal tax rate, median salary, and net income.
-
-\* \*\*Metric:\*\* RMSE (Root Mean Squared Error), because it penalizes large ranking mistakes more heavily than small ones while staying on the same 0–1 scale as the score.
-
-\* \*\*Baseline:\*\* Always predicting the mean `Total Score` across all municipalities in the dataset.
-
-
-
-## The comparison
-
-| Model | Mean <metric and unit, if any> in cross-validation |
-|---|---|
-| Baseline: <the simplest guess> | <number> |
-| <model 1> | <number> |
-| <model 2> | <number> |
-
-The best model is <name>, with <the settings you chose, or the defaults>.
-On the test data I measured <metrics and results from the same predictions>.
+## 2. Project Structure
+```text
+python-ai-project/
+├── My_Project_scripts/
+│   ├── build_dataset.py       # Fetches and cleans SCB data
+│   ├── analyze_data.py        # Task 1: Data quality verification
+│   ├── eda_visualize.py       # Task 2: Summary statistics & EDA charts
+│   └── rank_and_model.py      # Task 3: Composite ranking & ML regression
+├── data/
+│   ├── all_sweden_kommuns_2026_clean.csv
+│   └── all_sweden_kommuns_2026_ranked.csv
+├── figures/
+│   ├── salary_vs_tax_scatter.png
+│   ├── distributions_histograms.png
+│   ├── top10_comparison.png
+│   ├── top10_composite_ranking.png
+│   └── actual_vs_predicted_net_income.png
+└── README.md
